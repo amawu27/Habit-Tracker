@@ -118,7 +118,8 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
         tabPending.setText("Pending (" + pending + ")");
     }
 
-    private void setupFilterTabs() {
+    private void setupFilterTabs()
+    {
         TextView tabAll = findViewById(R.id.tabAll);
         TextView tabDone = findViewById(R.id.tabDone);
         TextView tabPending = findViewById(R.id.tabPending);
@@ -142,7 +143,8 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
         });
     }
 
-    private void filterList() {
+    private void filterList()
+    {
         displayedHabits.clear();
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
 
@@ -161,8 +163,10 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
         checkEmptyState();
     }
 
-    private void checkEmptyState() {
-        if (displayedHabits.isEmpty()) {
+    private void checkEmptyState()
+    {
+        // Only show "No habits yet" if the ENTIRE database is empty
+        if (allHabits.isEmpty()) {
             tvEmptyState.setVisibility(View.VISIBLE);
         } else {
             tvEmptyState.setVisibility(View.GONE);
