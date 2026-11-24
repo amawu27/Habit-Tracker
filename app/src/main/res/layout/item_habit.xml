@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="8dp">
+
+    <!-- The Habit Card (Takes up most of the width) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/habitCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="#AFCDA5"
+        app:strokeColor="#B0D0B0"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Habit Name -->
+            <TextView
+                android:id="@+id/tvHabitName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Study Java"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:maxLines="2"
+                android:ellipsize="end"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/tvStatus" />
+
+            <!-- Streak Text -->
+            <TextView
+                android:id="@+id/tvStreak"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Current Streak: 4 • Best Streak: 5"
+                android:textSize="12sp"
+                android:textColor="#555555"
+                app:layout_constraintTop_toBottomOf="@+id/tvHabitName"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/tvStatus" />
+
+            <!-- Click for details badge -->
+            <TextView
+                android:id="@+id/tvClickDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_pill_dark"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:text="Click for more details >"
+                android:textSize="10sp"
+                android:textColor="#D4E4CB"
+                app:layout_constraintTop_toBottomOf="@+id/tvStreak"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <!-- Right Status Pill (Done/Pending) -->
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_dark"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:text="Done"
+                android:textColor="#D4E4CB"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- The Right-Aligned Checkmark -->
+    <ImageView
+        android:id="@+id/ivCheck"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:background="@drawable/bg_circle_unchecked"
+        android:padding="12dp"
+        android:src="@drawable/ic_check"
+        app:tint="@color/white" /> <!-- Make the check white so it shows on green -->
+
+</LinearLayout>

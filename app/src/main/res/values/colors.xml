@@ -1,0 +1,22 @@
+<resources>
+    <!-- Base Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Your Palette -->
+    <color name="dark_green">#416B50</color>
+    <color name="medium_green">#AFCDA5</color>
+    <color name="lightest_green">#D4E4CB</color>
+
+    <!-- App Colors mapped to the palette -->
+    <color name="app_background">#ECF2E6</color>
+    <color name="card_pending_bg">#FBFAF6</color>
+    <color name="card_done_bg">@color/lightest_green</color>
+
+    <color name="text_primary">#263629</color>
+    <color name="text_secondary">@color/dark_green</color>
+
+    <!-- Tab Colors -->
+    <color name="tab_active">@color/dark_green</color>
+    <color name="tab_inactive">@color/lightest_green</color>
+</resources>
