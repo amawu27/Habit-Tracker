@@ -31,4 +31,10 @@ public interface HabitHistoryDao
     // 4. For the Toggle Logic (Deleting a check-in if they tap it again)
     @Query("DELETE FROM habit_history WHERE habitId = :habitId AND dateChecked = :date")
     void deleteHistoryForToday(int habitId, String date);
+
+    @Query("SELECT * FROM habit_history WHERE habitId = :habitId AND dateChecked = :date")
+    HabitHistory getHistoryForSpecificDay(int habitId, String date);
+
+    @Query("SELECT * FROM habit_history WHERE habitId = :habitId ORDER BY dateChecked DESC LIMIT 1")
+    HabitHistory getLatestHistory(int habitId);
 }
