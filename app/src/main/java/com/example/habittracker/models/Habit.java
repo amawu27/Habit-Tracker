@@ -13,7 +13,6 @@ public class Habit
     private String description;
     private int streak;
     private int bestStreak;
-    private String lastCheckedDate;
 
     public Habit()
     {
@@ -26,7 +25,6 @@ public class Habit
         this.description = description;
         this.streak = streak;
         this.bestStreak = streak;
-        this.lastCheckedDate = "";
     }
 
     public int getId()
@@ -74,12 +72,4 @@ public class Habit
         this.bestStreak = bestStreak;
     }
 
-    public String getLastCheckedDate()
-    {
-        return lastCheckedDate;
-    }
-    public void setLastCheckedDate(String lastCheckedDate)
-    {
-        this.lastCheckedDate = lastCheckedDate;
-    }
 }

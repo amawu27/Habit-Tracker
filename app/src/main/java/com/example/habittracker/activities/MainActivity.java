@@ -88,13 +88,17 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
 
         for (Habit h : allHabits)
         {
-            if (today.equals(h.getLastCheckedDate())) done++;
+            // CHECK THE HISTORY TABLE INSTEAD OF getLastCheckedDate()
+            HabitHistory todayHistory = db.habitHistoryDao().getHistoryForSpecificDay(h.getId(), today);
+            if (todayHistory != null)
+            {
+                done++;
+            }
         }
 
         int pending = total - done;
         int percentage = total > 0 ? (int) (((float) done / total) * 100) : 0;
 
-        // Update Progress Card UI
         tvProgressCount.setText(done + " / " + total);
         tvProgressPercentage.setText(percentage + "% Completed");
         progressBarToday.setProgress(percentage);
@@ -108,7 +112,6 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
             tvProgressMessage.setText("Keep going! You're making progress!");
         }
 
-        // Update Tab Counts
         TextView tabAll = findViewById(R.id.tabAll);
         TextView tabDone = findViewById(R.id.tabDone);
         TextView tabPending = findViewById(R.id.tabPending);
@@ -118,42 +121,55 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
         tabPending.setText("Pending (" + pending + ")");
     }
 
-    private void setupFilterTabs() {
+    private void setupFilterTabs()
+    {
         TextView tabAll = findViewById(R.id.tabAll);
         TextView tabDone = findViewById(R.id.tabDone);
         TextView tabPending = findViewById(R.id.tabPending);
 
-        tabAll.setOnClickListener(v -> {
+        tabAll.setOnClickListener(v ->
+        {
             currentFilter = 0;
             filterList();
             updateTabUI(tabAll, tabDone, tabPending);
         });
 
-        tabDone.setOnClickListener(v -> {
+        tabDone.setOnClickListener(v ->
+        {
             currentFilter = 1;
             filterList();
             updateTabUI(tabDone, tabAll, tabPending);
         });
 
-        tabPending.setOnClickListener(v -> {
+        tabPending.setOnClickListener(v ->
+        {
             currentFilter = 2;
             filterList();
             updateTabUI(tabPending, tabAll, tabDone);
         });
     }
 
-    private void filterList() {
+    private void filterList()
+    {
         displayedHabits.clear();
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
 
-        for (Habit h : allHabits) {
-            boolean isDone = today.equals(h.getLastCheckedDate());
+        for (Habit h : allHabits)
+        {
+            // CHECK THE HISTORY TABLE INSTEAD OF getLastCheckedDate()
+            HabitHistory todayHistory = db.habitHistoryDao().getHistoryForSpecificDay(h.getId(), today);
+            boolean isDone = (todayHistory != null);
 
-            if (currentFilter == 0) {
+            if (currentFilter == 0)
+            {
                 displayedHabits.add(h); // All
-            } else if (currentFilter == 1 && isDone) {
+            }
+            else if (currentFilter == 1 && isDone)
+            {
                 displayedHabits.add(h); // Done
-            } else if (currentFilter == 2 && !isDone) {
+            }
+            else if (currentFilter == 2 && !isDone)
+            {
                 displayedHabits.add(h); // Pending
             }
         }
@@ -161,10 +177,15 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
         checkEmptyState();
     }
 
-    private void checkEmptyState() {
-        if (displayedHabits.isEmpty()) {
+    private void checkEmptyState()
+    {
+        // Only show "No habits yet" if the ENTIRE database is empty
+        if (allHabits.isEmpty())
+        {
             tvEmptyState.setVisibility(View.VISIBLE);
-        } else {
+        }
+        else
+        {
             tvEmptyState.setVisibility(View.GONE);
         }
     }
@@ -173,40 +194,34 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
     public void onCheckIn(Habit habit, int position)
     {
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+        HabitHistory todayHistory = db.habitHistoryDao().getHistoryForSpecificDay(habit.getId(), today);
 
-        if (today.equals(habit.getLastCheckedDate()))
+        if (todayHistory != null)
         {
             // --- UNDO LOGIC ---
             habit.setStreak(Math.max(0, habit.getStreak() - 1));
-            habit.setLastCheckedDate("");
             db.habitDao().update(habit);
-
-            db.habitHistoryDao().deleteHistoryForToday(habit.getId(), today);
-
+            db.habitHistoryDao().deleteHistoryForToday(habit.getId(), today); // You will need this query
         }
         else
         {
             // --- CHECK-IN LOGIC ---
             habit.setStreak(habit.getStreak() + 1);
-            habit.setLastCheckedDate(today);
-
             if (habit.getStreak() > habit.getBestStreak())
             {
                 habit.setBestStreak(habit.getStreak());
             }
-
             db.habitDao().update(habit);
-
             db.habitHistoryDao().insert(new HabitHistory(habit.getId(), today));
         }
 
-        // Refresh the UI (Calls filterList instead of notifyItemChanged)
         updateProgressCard();
         filterList();
     }
 
     @Override
-    protected void onResume() {
+    protected void onResume()
+    {
         super.onResume();
         // Reload the list from the database every time we come back to this screen
         allHabits = db.habitDao().getAllHabits();
@@ -226,16 +241,22 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
         Calendar calendar = Calendar.getInstance();
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
 
-        if (hour < 12) {
+        if (hour < 12)
+        {
             tvGreeting.setText("Good Morning!");
-        } else if (hour < 18) {
+        }
+        else if (hour < 18)
+        {
             tvGreeting.setText("Good Afternoon!");
-        } else {
+        }
+        else
+        {
             tvGreeting.setText("Good Evening!");
         }
     }
 
-    private void updateTabUI(TextView activeTab, TextView inactiveTab1, TextView inactiveTab2) {
+    private void updateTabUI(TextView activeTab, TextView inactiveTab1, TextView inactiveTab2)
+    {
         activeTab.setBackgroundResource(R.drawable.bg_pill_dark);
         activeTab.setTextColor(android.graphics.Color.parseColor("#D4E4CB"));
 
@@ -249,8 +270,6 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
     private void resetMissedStreaks()
     {
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-
-        // Calculate yesterday's date
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DATE, -1);
         String yesterday = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(cal.getTime());
@@ -259,18 +278,22 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
 
         for (Habit habit : allHabits)
         {
-            String lastChecked = habit.getLastCheckedDate();
+            // Ask the history table when the last check-in was
+            HabitHistory latest = db.habitHistoryDao().getLatestHistory(habit.getId());
 
-            // If the habit was checked, but NOT today and NOT yesterday, they missed a day!
-            if (!lastChecked.isEmpty() && !lastChecked.equals(today) && !lastChecked.equals(yesterday))
+            if (latest != null)
             {
-                habit.setStreak(0);
-                db.habitDao().update(habit);
-                dataChanged = true;
+                String lastDate = latest.getDateChecked();
+                // If it wasn't today or yesterday, they missed a day
+                if (!lastDate.equals(today) && !lastDate.equals(yesterday))
+                {
+                    habit.setStreak(0);
+                    db.habitDao().update(habit);
+                    dataChanged = true;
+                }
             }
         }
 
-        // If we reset any streaks, reload the list so the UI updates
         if (dataChanged)
         {
             allHabits = db.habitDao().getAllHabits();

@@ -10,7 +10,7 @@ public class HabitDetailsActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
-        // We will create the real layout for this later
+
         setContentView(R.layout.activity_main);
     }
 }

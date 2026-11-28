@@ -36,7 +36,9 @@ public class AddHabitActivity extends AppCompatActivity
                 db.habitDao().insert(new Habit(name, description, 0));
 
                 finish(); // Go back to MainActivity
-            } else {
+            }
+            else
+            {
                 Toast.makeText(this, "Please enter a habit name", Toast.LENGTH_SHORT).show();
             }
         });
