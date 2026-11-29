@@ -57,6 +57,15 @@ public class MainActivity extends AppCompatActivity implements HabitAdapter.OnHa
             startActivity(intent);
         });
 
+        // TEMPORARY: Progress FAB
+        com.google.android.material.floatingactionbutton.FloatingActionButton fabProgress = findViewById(R.id.fabProgress);
+        fabProgress.setOnClickListener(v ->
+        {
+            android.content.Intent intent = new android.content.Intent(MainActivity.this, HabitProgressActivity.class);
+            startActivity(intent);
+        });
+
+
         // 2. Setup Database & Lists
         db = AppDatabase.getInstance(this);
         allHabits = db.habitDao().getAllHabits();
