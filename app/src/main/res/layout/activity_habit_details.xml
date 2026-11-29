@@ -86,7 +86,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:src="@drawable/ic_fire"
-                        app:tint="@color/text_primary" />
+                        app:tint="#B73737" />
                     <TextView
                         android:id="@+id/tvDetailsCurrentStreak"
                         android:layout_width="wrap_content"
@@ -135,7 +135,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:src="@drawable/ic_trophy"
-                        app:tint="@color/text_primary" />
+                        app:tint="#AC831B" />
                     <TextView
                         android:id="@+id/tvDetailsBestStreak"
                         android:layout_width="wrap_content"

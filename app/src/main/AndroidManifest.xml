@@ -30,6 +30,10 @@
             android:name=".activities.HabitDetailsActivity"
             android:exported="false" />
 
+
+        <activity
+            android:name=".activities.HabitProgressActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
