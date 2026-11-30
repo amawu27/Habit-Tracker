@@ -1,9 +1,35 @@
+
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.HabitTracker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <style name="Base.Theme.HabitTracker" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Main Material 3 colors -->
+        <item name="colorPrimary">@color/dark_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondary">@color/medium_green</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- System navigation bar -->
+        <item name="android:navigationBarColor">@color/app_background</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o">true</item>
+
+    </style>
+
+    <style name="HabitMateBottomNavActiveIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+
+        <item name="android:color">@color/medium_green</item>
+
     </style>
 
     <style name="Theme.HabitTracker" parent="Base.Theme.HabitTracker" />
+
 </resources>

@@ -28,6 +28,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_pill_gray"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
         android:padding="12dp"
         android:hint="Enter habit name" />
 
@@ -45,6 +47,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_pill_gray"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
         android:padding="12dp"
         android:hint="Enter description" />
 

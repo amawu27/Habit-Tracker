@@ -24,7 +24,13 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-public class HabitDetailsActivity extends AppCompatActivity {
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class HabitDetailsActivity extends AppCompatActivity
+{
 
     private Habit currentHabit;
     private AppDatabase db;
@@ -38,7 +44,37 @@ public class HabitDetailsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+
+        controller.setAppearanceLightStatusBars(true);
+
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+
         setContentView(R.layout.activity_habit_details);
+
+        View root = findViewById(R.id.details_root);
+
+        int initialTopPadding = root.getPaddingTop();
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) ->
+        {
+            int statusBarHeight = insets.getInsets(
+                    WindowInsetsCompat.Type.statusBars()
+            ).top;
+
+            view.setPadding(
+                    view.getPaddingLeft(),
+                    initialTopPadding + statusBarHeight,
+                    view.getPaddingRight(),
+                    view.getPaddingBottom()
+            );
+
+            return insets;
+        });
 
         db = AppDatabase.getInstance(this);
         int habitId = getIntent().getIntExtra("HABIT_ID", -1);
@@ -78,16 +114,24 @@ public class HabitDetailsActivity extends AppCompatActivity {
         // Delete Habit
         btnDelete.setOnClickListener(v ->
         {
-            new AlertDialog.Builder(this)
+            AlertDialog dialog = new AlertDialog.Builder(this)
                     .setTitle("Delete Habit")
                     .setMessage("Are you sure? This will delete all history too.")
-                    .setPositiveButton("Delete", (dialog, which) ->
+                    .setPositiveButton("Delete", (dialogInterface, which) ->
                     {
                         db.habitDao().delete(currentHabit);
                         finish();
                     })
                     .setNegativeButton("Cancel", null)
-                    .show();
+                    .create();
+
+            dialog.show();
+
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setTextColor(getResources().getColor(R.color.dark_green));
+
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                    .setTextColor(getResources().getColor(R.color.dark_green));
         });
 
         ivBack.setOnClickListener(v -> finish()); // This closes the screen and goes back to Home
@@ -125,7 +169,14 @@ public class HabitDetailsActivity extends AppCompatActivity {
         });
 
         builder.setNegativeButton("Discard", (dialog, which) -> dialog.cancel());
-        builder.show();
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setTextColor(getResources().getColor(R.color.dark_green));
+
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                .setTextColor(getResources().getColor(R.color.dark_green));
     }
 
     private void loadHabitData()

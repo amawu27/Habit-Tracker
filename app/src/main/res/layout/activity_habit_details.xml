@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/details_root"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,8 +14,8 @@
         android:id="@+id/ivBack"
         android:layout_width="32dp"
         android:layout_height="32dp"
-        android:src="@android:drawable/ic_menu_revert"
-        app:tint="@color/text_primary"
+        android:src="@drawable/ic_back"
+        app:tint="@color/dark_green"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -25,16 +27,18 @@
         android:text="Edit Habit"
         android:textColor="@color/text_secondary"
         android:textSize="14sp"
+        android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/ivEditIcon" />
 
     <ImageView
         android:id="@+id/ivEditIcon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_marginStart="4dp"
-        android:src="@android:drawable/ic_menu_edit"
-        app:tint="@color/text_primary"
+        android:layout_marginEnd="4dp"
+        android:src="@drawable/ic_edit"
+        app:tint="@color/dark_green"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -48,7 +52,7 @@
         android:textSize="24sp"
         android:textStyle="bold"
         android:textColor="@color/text_primary"
-        app:layout_constraintTop_toBottomOf="@+id/tvEditHabit" />
+        app:layout_constraintTop_toBottomOf="@+id/ivEditIcon" />
 
     <TextView
         android:id="@+id/tvDetailsDescription"
@@ -241,6 +245,7 @@
         android:backgroundTint="#EF5350"
         android:text="Delete Habit"
         android:textStyle="bold"
+        android:textColor="@color/app_background"
         app:icon="@android:drawable/ic_menu_delete"
         app:iconGravity="textStart"
         app:iconTint="@color/white"

@@ -64,6 +64,8 @@
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_pill_gray"
                 android:hint="e.g. Learn CSS"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:padding="16dp"
                 android:textSize="14sp"
                 app:layout_constraintTop_toBottomOf="@+id/lblName" />
@@ -88,6 +90,8 @@
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_pill_gray"
                 android:hint="What do you want to accomplish?"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:padding="16dp"
                 android:textSize="14sp"
                 app:layout_constraintTop_toBottomOf="@+id/lblDesc" />
@@ -98,7 +102,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="24dp"
-                android:backgroundTint="@color/text_secondary"
+                android:backgroundTint="@color/dark_green"
+                android:textColor="@color/app_background"
                 android:text="Create Habit"
                 android:textSize="18sp"
                 android:textStyle="bold"
