@@ -68,6 +68,7 @@ public class HabitDetailsActivity extends AppCompatActivity {
         btnDelete = findViewById(R.id.btnDeleteHabit);
         ivEditIcon = findViewById(R.id.ivEditIcon);
         tvEditText = findViewById(R.id.tvEditHabit);
+        ImageView ivBack = findViewById(R.id.ivBack);
 
         // Show Edit Dialog
         View.OnClickListener showEditDialog = v -> showEditDialog();
@@ -88,6 +89,8 @@ public class HabitDetailsActivity extends AppCompatActivity {
                     .setNegativeButton("Cancel", null)
                     .show();
         });
+
+        ivBack.setOnClickListener(v -> finish()); // This closes the screen and goes back to Home
     }
 
     private void showEditDialog()

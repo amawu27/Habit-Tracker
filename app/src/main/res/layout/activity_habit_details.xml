@@ -7,6 +7,16 @@
     android:padding="16dp"
     android:paddingBottom="80dp"> <!-- Space for Bottom Nav -->
 
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@android:drawable/ic_menu_revert"
+        app:tint="@color/text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <!-- Header: Edit Mode Toggle -->
     <TextView
         android:id="@+id/tvEditHabit"

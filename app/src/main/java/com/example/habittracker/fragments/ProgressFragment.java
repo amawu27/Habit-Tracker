@@ -1,10 +1,15 @@
-package com.example.habittracker.activities;
+package com.example.habittracker.fragments;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -20,7 +25,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class HabitProgressActivity extends AppCompatActivity
+public class ProgressFragment extends Fragment
 {
 
     private AppDatabase db;
@@ -28,68 +33,64 @@ public class HabitProgressActivity extends AppCompatActivity
     private ProgressAdapter adapter;
     private List<ProgressAdapter.ProgressItem> progressItems;
 
+    @Nullable
     @Override
-    protected void onCreate(Bundle savedInstanceState)
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_habit_progress);
+        return inflater.inflate(R.layout.fragment_progress, container, false);
+    }
 
-        db = AppDatabase.getInstance(this);
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState)
+    {
+        super.onViewCreated(view, savedInstanceState);
+
+        db = AppDatabase.getInstance(requireContext());
         allHabits = db.habitDao().getAllHabits();
         progressItems = new ArrayList<>();
 
-        // Setup RecyclerView
-        RecyclerView rv = findViewById(R.id.recyclerViewProgress);
-        rv.setLayoutManager(new LinearLayoutManager(this));
+        RecyclerView rv = view.findViewById(R.id.recyclerViewProgress);
+        rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new ProgressAdapter(progressItems);
         rv.setAdapter(adapter);
 
-        calculateStats();
+        calculateStats(view);
     }
 
-    private void calculateStats()
+    private void calculateStats(View view)
     {
         Calendar calendar = Calendar.getInstance();
         int daysInMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
         String monthPrefix = new SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(new Date());
 
-        // 1. Calculate Monthly Summary
         int totalCheckInsThisMonth = 0;
         int totalPossibleThisMonth = allHabits.size() * daysInMonth;
 
         for (Habit habit : allHabits)
         {
-            // Get check-ins for this habit this month
             int completed = db.habitHistoryDao().getCheckInsForHabitThisMonth(habit.getId(), monthPrefix + "%");
             totalCheckInsThisMonth += completed;
-
-            // Add to the RecyclerView list
             progressItems.add(new ProgressAdapter.ProgressItem(habit.getName(), completed, daysInMonth));
         }
-
         adapter.notifyDataSetChanged();
 
-        // Update Monthly Summary UI
-        TextView tvCompleted = findViewById(R.id.tvMonthlyCompleted);
-        TextView tvProgress = findViewById(R.id.tvMonthlyProgress);
-
+        TextView tvCompleted = view.findViewById(R.id.tvMonthlyCompleted);
+        TextView tvProgress = view.findViewById(R.id.tvMonthlyProgress);
         tvCompleted.setText(totalCheckInsThisMonth + "/" + totalPossibleThisMonth);
         int overallPercentage = totalPossibleThisMonth > 0 ? (int) (((float) totalCheckInsThisMonth / totalPossibleThisMonth) * 100) : 0;
         tvProgress.setText(overallPercentage + "%");
 
-        // 2. Calculate Weekly Overview (Sunday - Saturday)
         calendar.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY);
         String weekStart = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(calendar.getTime());
 
         int totalCheckInsThisWeek = db.habitHistoryDao().getTotalCheckInsLast7Days(weekStart);
         int totalPossibleThisWeek = allHabits.size() * 7;
 
-        TextView tvWeeklyPercentage = findViewById(R.id.tvWeeklyPercentage);
-        TextView tvWeeklyDetails = findViewById(R.id.tvWeeklyDetails);
-        ProgressBar progressBarWeekly = findViewById(R.id.progressBarWeekly);
+        TextView tvWeeklyPercentage = view.findViewById(R.id.tvWeeklyPercentage);
+        TextView tvWeeklyDetails = view.findViewById(R.id.tvWeeklyDetails);
+        ProgressBar progressBarWeekly = view.findViewById(R.id.progressBarWeekly);
 
         int weeklyPercentage = totalPossibleThisWeek > 0 ? (int) (((float) totalCheckInsThisWeek / totalPossibleThisWeek) * 100) : 0;
-
         tvWeeklyPercentage.setText(weeklyPercentage + "%");
         tvWeeklyDetails.setText("This Week's Completion " + totalCheckInsThisWeek + " out of " + totalPossibleThisWeek);
         progressBarWeekly.setProgress(weeklyPercentage);

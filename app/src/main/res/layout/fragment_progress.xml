@@ -12,6 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+
         <!-- Header Section -->
         <TextView
             android:id="@+id/tvProgressTitle"
@@ -203,7 +204,7 @@
                     android:id="@+id/divider"
                     android:layout_width="1dp"
                     android:layout_height="0dp"
-                    android:background="#E0E0E0"
+                    android:background="#416B50"
                     app:layout_constraintTop_toTopOf="@+id/tvMonthlyCompleted"
                     app:layout_constraintBottom_toBottomOf="@+id/tvMonthlyCompletedLabel"
                     app:layout_constraintStart_toStartOf="parent"
